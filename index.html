@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI Calculator | Credit Samadhaan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="brand">Credit Samadhaan</p>
+  </header>
+
+  <main class="container">
+    <h1>EMI Calculator</h1>
+    <p class="intro">Enter your loan details to plan your monthly repayment.</p>
+
+    <div class="calculator">
+      <form id="emi-form" novalidate>
+        <div class="field">
+          <label for="amount">Loan amount</label>
+          <div class="input-group">
+            <span aria-hidden="true">₹</span>
+            <input type="number" id="amount" inputmode="decimal"
+                   min="1000" max="100000000" step="any"
+                   placeholder="e.g. 500000" aria-describedby="amount-error">
+          </div>
+          <p class="error" id="amount-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="rate">Annual interest rate</label>
+          <div class="input-group">
+            <input type="number" id="rate" inputmode="decimal"
+                   min="0" max="50" step="any"
+                   placeholder="e.g. 10.5" aria-describedby="rate-error">
+            <span aria-hidden="true">%</span>
+          </div>
+          <p class="error" id="rate-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="tenure">Loan tenure</label>
+          <div class="input-group">
+            <input type="number" id="tenure" inputmode="numeric"
+                   min="1" step="1"
+                   placeholder="e.g. 5" aria-describedby="tenure-error">
+            <select id="tenure-unit" aria-label="Tenure unit">
+              <option value="years">Years</option>
+              <option value="months">Months</option>
+            </select>
+          </div>
+          <p class="error" id="tenure-error" aria-live="polite"></p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Calculate EMI</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <section class="result" aria-labelledby="result-title" aria-live="polite">
+        <h2 id="result-title">Monthly EMI</h2>
+        <p class="emi-value" id="emi-value">₹ —</p>
+        <dl class="totals">
+          <div><dt>Total interest payable</dt><dd id="total-interest">₹ —</dd></div>
+          <div><dt>Total amount payable</dt><dd id="total-amount">₹ —</dd></div>
+        </dl>
+        <p class="result-note" id="result-note">Fill in all three fields, then select Calculate EMI.</p>
+      </section>
+    </div>
+
+    <p class="disclaimer">For estimation only. Actual EMI may differ based on your lender’s terms and charges.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
